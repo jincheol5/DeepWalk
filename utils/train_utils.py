@@ -47,3 +47,23 @@ class TrainUtils:
         test_df=df.iloc[val_end:].reset_index(drop=True)
         return train_df,val_df,test_df
 
+    @staticmethod
+    def get_edge_label(
+            pos_edge_size:int,
+            neg_edge_size:int,
+            device:torch.device
+        ):
+        """
+        """
+        pos_label=torch.ones(
+            (pos_edge_size,1),
+            device=device,
+            dtype=torch.float32,
+        ) # [B,1]
+        neg_label=torch.zeros(
+            (neg_edge_size,1),
+            device=device,
+            dtype=torch.float32,
+        ) # [B,1]
+        edge_label=torch.cat([pos_label,neg_label],dim=0) # [2B,1]
+        return edge_label
