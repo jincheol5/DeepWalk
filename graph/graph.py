@@ -43,9 +43,9 @@ class Graph:
             source
             walk_length
         Output:
-            walk_seq
+            walk_seq: list of str node id
         """
-        walk_seq=[source]
+        walk_seq=[str(source)]
         cur_node=source
         for _ in range(walk_len-1):
             neighbors=self.adj.get(cur_node,[])
@@ -56,7 +56,7 @@ class Graph:
 
             # 현재 노드의 이웃 중 하나를 균등 랜덤 선택
             next_node=random.choice(neighbors)
-            walk_seq.append(next_node)
+            walk_seq.append(str(next_node))
             cur_node=next_node
         return walk_seq
 

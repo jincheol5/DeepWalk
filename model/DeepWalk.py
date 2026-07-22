@@ -42,7 +42,7 @@ class DeepWalk_Base(nn.Module):
         # row i에 실제 node ID i의 embedding 저장
         for node in range(1,self.graph.n_node+1):
             node_vector=torch.from_numpy(
-                self.skip_gram.wv[node].copy()
+                self.skip_gram.wv[str(node)].copy()
             ).to(dtype=torch.float32)
             embedding_weight[node].copy_(node_vector)
         
@@ -135,7 +135,7 @@ class DeepWalk_Link_Prediction(DeepWalk_Base):
 
         ### 1. current batch에 대한 embedding
         src_ft=self.node_ft(src)
-        dst_ft=self.node_ft[dst]
+        dst_ft=self.node_ft(dst)
 
         link_ft=torch.concat([src_ft,dst_ft],dim=-1) # [2B,embed_dim+embed_dim]
         pred_link_logit=self.decoder(link_ft) # [2B,1]
